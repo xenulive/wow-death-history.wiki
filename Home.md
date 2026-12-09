@@ -4,7 +4,7 @@ A World of Warcraft addon that will remember every death on every character you 
 happened, what killed you, who you were grouped with, and what happened after. WoW: Forever is the
 first game client it is built for, with Retail planned once the Forever version is stable.
 
-These pages describe version **0.39.2**.
+These pages describe version **0.39.3**.
 
 ## Where it stands
 
