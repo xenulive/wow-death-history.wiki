@@ -4,7 +4,7 @@ A World of Warcraft addon that will remember every death on every character you 
 happened, what killed you, who you were grouped with, and what happened after. WoW: Forever is the
 first game client it is built for, with Retail planned once the Forever version is stable.
 
-These pages describe version **0.39.3**.
+These pages describe version **0.40.4**.
 
 ## Where it stands
 
@@ -50,7 +50,9 @@ and sorting by Character sorts by the whole name; a character shows its first na
 in or die on it with this version. A player who killed you is drawn in their class color too, in the Killer column, the death's
 details and Top killers, wherever the game told DeathHistory their class; deaths recorded before
 version 0.34.0 name them in white. Each kind of death has its own color, in the list, in the details and on the tabs across the
-top, where a small square of that color sits beside each name. A fall, a drowning or a killer you typed
+top, where a small square of that color sits beside each name. In a small window those tabs shorten
+open-world PvE, world PvP, environment and battleground to PvE, PvP, env and BG; point at one to read the
+whole word. A fall, a drowning or a killer you typed
 is drawn in italics. In the details, damage is drawn in red, a level in blue and the time you spent
 dead in amber.
 
@@ -80,11 +82,12 @@ card's top.
 To set a key, open the game's key bindings and find the DeathHistory section, which has one row,
 Open or close the journal. It has no key until you set one.
 
-Out of combat, you can walk the Deaths and Instances lists from the keyboard. Up and Down move one
-line, Home and End jump to the first and last, and Page Up and Page Down move by the rows the list shows. On Deaths the
-keys move the selected death and the details below follow it, and Enter opens the Type killer box
-when that death offers one. On Instances the keys move a gold highlight, and Enter opens the highlighted
-line the way a click does. Every other key, and every key while
+Out of combat, you can walk the Deaths list and the Instances tab from the keyboard. On Deaths, Up and
+Down move one line, Home and End jump to the first and last, and Page Up and Page Down move by the rows
+the list shows; the details below follow the selected death, and Enter opens the Type killer box when
+that death offers one. On Instances, Up, Down, Home and End move through the deaths in its table and
+its recap follows, Page Up and Page Down move to the instance before or after, and Enter does what Open
+in Deaths does. Every other key, and every key while
 you are in combat or typing in a box, goes to the game as usual.
 
 Before your first death, the Deaths tab shows "No deaths yet." with a box for each kind of death, each
@@ -92,9 +95,17 @@ reading 0, and a Show sample deaths button. Click it to fill the journal with 40
 the rest of the session, so you can see how it looks; your saved deaths are not touched, and `/reload`
 brings back the empty journal.
 
-The Instances tab under the window counts your dungeon and raid deaths by instance, then by boss,
-with deaths outside a boss fight listed as Trash. Click an instance, a boss or Trash to see those
-deaths on the Deaths tab; click Clear to see every death again.
+The Instances tab under the window gives each dungeon and raid you died in a card on the left: its
+name, when you last died there, how many times, a small square for each death in that character's class
+color, and how many deaths each boss took, with deaths outside a boss fight counted as Trash. Under the
+cards, Deadliest bosses ranks the bosses that killed you most across every instance. Click a card to
+show that instance on the right: your deaths there, its bosses, the time you were dead and the hardest
+hit, a line for each boss with the hits that killed you, a strip of when the deaths happened, a table of
+them, and the recap of the death you pick in the table, its hits laid out across the width. The table
+names the killer beside the hit only where the boss on that row did not land it, as on Trash or when an
+add killed you. Click a boss's line to show only that boss, which drops the table's Boss column and lets
+the recap's hits use the room below, and click the instance's name above it to go back. Open in Deaths shows what you are looking at on the Deaths
+tab; click Clear there to see every death again.
 
 The Stats tab adds up your deaths. Its Overview page opens on five figures across the top: how many
 deaths and characters, how long you have spent dead, your longest stretch of played time without dying
@@ -291,7 +302,7 @@ against a smaller limit, so the Make room card can be seen over the made-up deat
 
 | Command | What it does |
 | --- | --- |
-| `/dh window journal deaths` | Opens the journal on the Deaths tab, with the type tabs and the Character menu set to All. `instances`, `stats`, `about` and `settings` open those tabs, and `causes` and `charts` open the Stats tab on that page. `/dh window journal settings foot` opens the Settings tab scrolled to its last card |
+| `/dh window journal deaths` | Opens the journal on the Deaths tab, with the type tabs and the Character menu set to All. `instances`, `stats`, `about` and `settings` open those tabs, and `causes` and `charts` open the Stats tab on that page. `/dh window journal settings foot` opens the Settings tab scrolled to its last card, and `/dh window journal instances boss` opens the Instances tab with its first instance showing only its first boss |
 | `/dh window look scale 130` | Changes the journal's look while the sandbox is up, and only then: `scale` takes 70 to 150, `large` takes `on` or `off`, and `clock` takes `game`, `24` or `12`. It is put back with the rest of the sandbox |
 | `/dh window recap` | Opens the journal on your newest death and shows its Recap tooltip, as pointing at the Recap would |
 | `/dh window toast` | Shows the toast for your newest death |
