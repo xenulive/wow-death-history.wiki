@@ -4,7 +4,7 @@ A World of Warcraft addon that will remember every death on every character you 
 happened, what killed you, who you were grouped with, and what happened after. WoW: Forever is the
 first game client it is built for, with Retail planned once the Forever version is stable.
 
-These pages describe version **0.53.2**.
+These pages describe version **0.54.3**.
 
 ## Where it stands
 
@@ -37,7 +37,7 @@ the minimap's addon menu, or press the key you set for it, to open a window
 listing every saved death, newest first: when, which character, its level, the kind of death, what
 killed you and where. Pick a kind of death from the tabs across the top, each showing how many deaths
 of that kind the other filters leave, pick a character from the menu below them, or type part of a
-killer's or a zone's name in the search box, to narrow the list. A band over the list shows five figures
+killer's, a character's or a zone's name in the search box, to narrow the list. A band over the list shows five figures
 for the deaths your filters leave: DEATHS, TODAY, LONGEST ALIVE, TIME DEAD and TOP KILLER, where a long killer's name is drawn smaller so it shows whole. Click a column's title to sort by it,
 and click it again to reverse the order; the sorted column's title is drawn in full gold, and a line at
 the bottom left says the order in words, such as "sorted by when, newest first". Click a death to see it in full below the list; the death you picked is drawn in gold, and a row
@@ -45,42 +45,46 @@ or a column title lights up while the pointer is over it. Press Escape
 or click the X to close it. Every tab ends on a line with DeathHistory's motto at the left and its
 version and author at the right.
 
-Each character's name is drawn in its class color, in the list, the Character menu and the death's
-details. The Character menu opens on a solid panel listing All first with your total, then each character
+Each character's name is drawn in its class color with its class icon before it, in the list, the
+Character menu and the death's details. The Character menu opens on a solid panel listing All first with your total, then each character
 with its deaths beside it, counted under the type tab and the search you picked. On WoW: Forever a character is named by first name and surname wherever DeathHistory names it,
 and sorting by Character sorts by the whole name; a character shows its first name alone until you log
-in or die on it with this version. A player who killed you is drawn in their class color too, in the Killer column, the death's
+in or die on it with this version. Where the list is too narrow for a whole name it shows the first name alone, unless another of your
+characters shares it. A player who killed you has their class icon and color too, in the Killer column, the death's
 details and Top killers, wherever the game told DeathHistory their class; deaths recorded before
 version 0.34.0 name them in white. Each kind of death has its own color, in the list, in the details and on the tabs across the
 top, where a small square of that color sits beside each name. In a small window those tabs shorten
-open-world PvE, world PvP, environment and battleground to PvE, PvP, env and BG; point at one to read the
+Open-world PvE, World PvP, Environment and Battleground to PvE, PvP, Env and BG; point at one to read the
 whole word. A fall, a drowning or a killer you typed
-is drawn in italics. In the details, damage is drawn in red, a level in blue and the time you spent
-dead in amber.
+is drawn in italics. In the details, damage is drawn in red and the time you spent dead in amber.
 
 Drag the grip in the window's bottom right corner to resize it. A taller window shows more deaths in
-the list, 18 at the size it first opens at and 12 at the smallest, and a wider one gives the Killer and Zone columns the extra
+the list, 10 at the size it first opens at and at the smallest, and a wider one gives the Killer and Zone columns the extra
 room. On the About, Settings and Stats tabs each half takes half the extra width, and the bars on Stats grow to fill it. The window never gets smaller than 632 by 700. The size you drag to is kept for your next
 session, and the window still opens in the middle of the screen.
 
-A death's details include your talent build: the name of the loadout you had selected, or No loadout
-name if you had none. Deaths saved before version 0.21.0 have no build.
+The death you click is drawn as a card below the list, headed by what killed you and the kind of death,
+with where and when under it. Its tiles show the killing blow, how long you were dead and how you came
+back, the character's time played, and your gear's durability. With Large text on, the first
+tile is headed BLOW where KILLING BLOW does not fit. Under them are your character with its
+faction, class and level, your talent build, who you were grouped with and, with PvPHistory, the match.
+The build is the name of the loadout you had selected, or No loadout name if you had none. Deaths saved
+before version 0.21.0 have no build. `/deathhistory last` prints more about your newest death, such as
+each group member's level.
 
-The Recap shows the game's Death Recap as a card at the right of the death's details. At its top is
-how much damage you took, over how many seconds and from how many different enemies, then a row for
-each hit, newest first: the spell's name, the damage, and how long before you died it landed. The first
-row is the killing blow, tinted red, and a melee killing blow reads Melee, killing blow. Each spell is
-drawn in its school's color, fire in orange and shadow in purple; a melee hit has a gray name and white
-damage. Where the death has more hits than the card holds, the oldest are left out and the last row says
-how many more the tooltip has; in a wide window the card takes a second column instead and shows every
-hit, newest first down the left column and on at the top of the right. In a window narrower than the size it opens at, the Recap is one line
-instead: the damage, the enemies and the enemy nameplates that were on screen, then the killing blow and
-its damage, then how many hits came before it and the range of their damage. "at least" before the damage
-means the game hid one of the amounts, and "unseen" counts hits whose attacker the game hid. Point at
-the Recap to see every hit in a tooltip on a dark box, in the journal's own lettering: who hit you, with what, for how much and how long before you
-died, then the total against your maximum health. The nameplate count only counts nameplates you had
-turned on and on screen. Deaths saved before version 0.22.0 show only the hits, with no damage at the
-card's top.
+The Recap shows the game's Death Recap as a card beside it. At its top is how much damage you took, over
+how many seconds and from how many different enemies, then a row for each hit, newest first: the spell's
+name, the damage, and how long before you died it landed, over a bar as long as its share of the hardest
+hit. The first row is the killing blow, its bar in red. Each spell is drawn in its school's color, fire in
+orange and shadow in purple, and a melee hit in white. Where the death has more hits than the card holds,
+the oldest are left out and the last row says how many more the tooltip has; in a wide window the card
+takes a second column instead and shows every hit, newest first down the left column and on at the top of
+the right. In a window narrower than the size it opens at, the damage is a tile on the death's card
+instead, with the number of hits, the seconds and the enemies under it. "at least" before the damage, or a
+plus after it on the tile, means the game hid one of the amounts. Point at the Recap or the tile to see
+every hit in a tooltip, with the total against your maximum health at its top and who hit you, named once
+where one enemy dealt them all. Deaths saved before version 0.22.0 show only the hits, with no damage at
+the card's top.
 
 To set a key, open the game's key bindings and find the DeathHistory section, which has two rows,
 Open or close the journal and Open the last death, which opens the journal on your newest death.
@@ -108,7 +112,7 @@ By character under it counts each character's deaths in those instances, as many
 the column holds. Click a card to
 show that instance on the right: your deaths there, its bosses, the time you were dead and the hardest
 hit, a line for each boss with the hits that killed you, a strip of when the deaths happened, a table of
-them, and the recap of the death you pick in the table, its hits laid out across the width. The table
+them, and the recap of the death you pick in the table, a tile for each hit across the width with a bar as long as its share of the hardest. The table
 names the killer beside the hit only where the boss on that row did not land it, as on Trash or when an
 add killed you. A character name too long for the table shows the first name alone, unless another
 character there shares it, and a boss name too long for it shows its first word, such as Grimtooth for
@@ -135,7 +139,7 @@ what kind of thing killed you (creatures, players, the environment and so on), h
 solo, in a party or in a raid (a group of six or more counts as a raid), whether you were on foot,
 mounted, swimming, falling or flying, for each character how much played time goes by between
 deaths, how many enemies hit you (one, two, or three or more), and which talent builds you died in
-most, named by loadout. Across its bottom, By hour of day draws a bar for each hour, the hours you die
+most, named by loadout behind the specialization's icon. Across its bottom, By hour of day draws a bar for each hour, the hours you die
 in most in gold and a short mark on an hour with no deaths, with a line counting deaths that have no time. Deaths saved before DeathHistory saved builds or attackers, and deaths where
 the game did not give the build, are counted on a line of their own; a fall or another death no enemy
 caused counts under no number of enemies. A death mounted and falling counts under both. The played time counts only from when
@@ -155,8 +159,8 @@ The About tab, at the bottom right of the window, names DeathHistory, its versio
 across the top. Under that are your records, two to a row,
 each on a card with its figure at the right: your longest stretch without dying, your top killer, your deadliest zone, your worst day, your longest
 time dead and the highest level you have died at. Under them, By character lists each of your characters
-with its deaths, its level and the time of its last death, and its played time per death, most deaths
-first; a character with no played time yet leaves that column empty. Along the bottom are its author, its license and its
+with its faction, class and level, a bar splitting its deaths by kind, how many there are, the time of the
+last, and its played time per death, most deaths first. Point at a bar to count each kind; a character with no played time yet leaves that column empty. Along the bottom are its author, its license and its
 website, with a Copy link button that puts the address in a box ready to copy. The records always count every saved death, so the type tabs,
 the Character menu and the search box hide while it is open. Practice deaths are not counted.
 
@@ -174,9 +178,9 @@ deletes every saved death and keeps a copy first: click it, then click again wit
 
 ### Typing a killer
 
-When the game could not tell what killed you, the death's Killer line reads "missing", and when it
-only guessed from your target it reads "probably". On either, a Type killer button sits at the right
-of that line: click it, type the name, and press Enter to save it, or Escape to leave it as it was.
+When the game could not tell what killed you, the death's card reads Killer not read, and when it
+only guessed from your target it reads "Probably" before the name. On either, a Type killer button sits at the card's
+top right: click it, type the name, and press Enter to save it, or Escape to leave it as it was.
 The name shows with "(typed)" after it in the journal, the toast, the map and `/deathhistory last`,
 and it never counts toward the Stats tab or the toast's count. Names are up to 40 bytes: a name with
 accented letters can be refused even though it fits the box. Typing an empty name clears it. A
@@ -184,19 +188,18 @@ killer the game named cannot be typed over.
 
 ### With PvPHistory
 
-With PvPHistory installed and up to date, a death in a battleground, an arena or world PvP shows a
-Match line under its Where line, naming the match it happened in and its map. Click it to open that
+With PvPHistory installed and up to date, a death in a battleground, an arena or world PvP shows MATCH on its card, naming the match it happened in and its map. Click it to open that
 match in PvPHistory. A death outside any match PvPHistory recorded, such as one in a match you left
-before it ended, shows no Match line, and neither does any death while the sandbox is up. PvPHistory
+before it ended, shows no MATCH, and neither does any death while the sandbox is up. PvPHistory
 can list the deaths you had in one of its matches and open one in the journal in turn. Without
 PvPHistory nothing changes.
 
 ## The toast
 
-Each time you come back to life, a small box at the top of the screen shows for 8 seconds: what
-killed you, a player in their class color, and how many times it has, or the name you typed with no count, where you died, which
-character it was, in its class color, and how you came back, with an edge in the color of the kind of
-death. Click it to open the
+Each time you come back to life, a card at the top of the screen shows for 8 seconds: what
+killed you in large letters, with the kind of death and how many times it has at the right, where you died
+and which character it was, and how you came back, how long you were dead and the killing blow. A killer
+you typed has no count. The card's edge is in the color of the kind of death. Click it to open the
 journal on that death. A right click does the same unless you set Right-click on the toast to Dismisses the toast, in the settings, which puts the toast away without opening the journal. You can turn it off, or keep it up for 3 to 30 seconds, in the settings. To move
 it, turn off Lock the toast in place on the Settings tab's Alerts page, click Preview to draw a sample,
 and drag it where you want it; Reset under Toast position puts it back at the top of the screen.
@@ -228,7 +231,7 @@ count, and a name you typed does not. You can turn the lines off in the settings
 
 Right-click a player, or a creature's portrait on your target or focus frame, that has killed one of
 your characters, and its menu gains a DeathHistory entry, `Deaths to <name> (<count>)`. Click
-it to open the journal with that name in the search box. Anything that never killed you gets no
+it to open the journal with that name in the search box. A character of yours whose name holds the same word is listed too. Anything that never killed you gets no
 entry.
 
 ## The login line
@@ -328,8 +331,8 @@ addon nothing changes.
 To see every DeathHistory window with plenty of deaths in it, on a character with few, type
 `/dh debug sandbox`. For the rest of the session every window shows a temporary, empty set of deaths
 instead of your saved ones, and `/dh debug fixture` fills it with 40 sample deaths: one of the
-author's characters beside two made-up ones, and made-up killers, dungeons and bosses, on the maps of
-Duskwood and Wetlands. Nothing you do there
+author's characters from the game you are playing beside two made-up ones, and made-up killers, dungeons
+and bosses, on that game's maps of Duskwood and Wetlands, each character with a talent spec that game has. On WoW: Forever the three carry surnames. Nothing you do there
 reaches your saved deaths, and a setting you change there is put back afterwards. Type
 `/dh debug sandbox off`, or `/reload`, to see your own deaths again; dying does the same, and your death is saved as usual. While the sandbox
 is up, the commands that change your saved deaths are turned down: typing a killer, practice deaths,
@@ -386,5 +389,5 @@ against a smaller limit, so the Make room card can be seen over the made-up deat
 | `/deathhistory debug ceiling <number>` | Measures the sandbox against a limit of that many values in place of the game's, so the warnings and the Make room card show over made-up deaths; `/deathhistory debug ceiling clear` puts the game's limit back. Only works while the sandbox is up |
 | `/deathhistory window <word>` | Opens a window or tells you where it sits on screen, as [Looking at every view](#looking-at-every-view) lists |
 
-When the killer shows as "probably", the game's death recap named nobody and DeathHistory used the
+When the killer shows as "Probably", the game's death recap named nobody and DeathHistory used the
 enemy you had targeted.

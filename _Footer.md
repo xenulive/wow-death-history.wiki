@@ -1,1 +1,1 @@
-These pages describe version **0.53.2** of the addon, which is not released yet.
+These pages describe version **0.54.3** of the addon, which is not released yet.
